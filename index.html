@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f1b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="심명 사주 읽기">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>심명 사주 읽기 — 『심명학 사주』 연계 프로그램</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f1e7;--card:#fffdf8;--ink:#2a2420;--sub:#6b5f55;--line:#e3d9c8;--gold:#a7792b;--red:#9b3b2a;--jade:#2f6b5a;--blue:#2d4e7a;
+--mok:#3f7d4e;--hwa:#b2482f;--to:#a07a2c;--geum:#7d7f86;--su:#2d4e7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.7;font-size:16px}
+header{padding:36px 20px 18px;text-align:center}
+header .seal{display:inline-block;border:2px solid var(--red);color:var(--red);font-family:'Gowun Batang',serif;padding:2px 10px;border-radius:4px;font-size:13px;letter-spacing:.2em}
+h1{font-family:'Gowun Batang',serif;font-size:30px;margin:12px 0 4px;letter-spacing:.04em}
+header p{margin:0;color:var(--sub);font-size:14px}
+main{max-width:760px;margin:0 auto;padding:0 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+.card h2{font-family:'Gowun Batang',serif;font-size:20px;margin:0 0 4px}
+.card .lead{color:var(--sub);font-size:13.5px;margin:0 0 14px}
+.step{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;padding:1px 10px;margin-right:8px;vertical-align:3px;font-family:'Noto Sans KR',sans-serif}
+label{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px;font-weight:500}
+input,select{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--sub)}
+.chk input{width:auto}
+.hint{font-size:12.5px;color:var(--sub);margin-top:4px}
+.btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;flex:1}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;flex:0 0 auto}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 10px}
+.pillar{border:1px solid var(--line);border-radius:10px;text-align:center;padding:10px 4px}
+.pillar small{display:block;color:var(--sub);font-size:12px}
+.pillar .ch{font-family:'Gowun Batang',serif;font-size:26px;line-height:1.25;display:block}
+.pillar .ko{font-size:12.5px;color:var(--sub);display:block;margin-bottom:4px}
+.pillar.day{border-color:var(--gold);background:#fbf5e8}
+.pillar.none{color:#b9ad9e}
+.el{display:inline-block;font-size:11.5px;color:#fff;border-radius:4px;padding:0 6px;vertical-align:middle;line-height:1.6}
+.e-목{background:var(--mok)}.e-화{background:var(--hwa)}.e-토{background:var(--to)}.e-금{background:var(--geum)}.e-수{background:var(--su)}
+.c-목{color:var(--mok)}.c-화{color:var(--hwa)}.c-토{color:var(--to)}.c-금{color:var(--geum)}.c-수{color:var(--su)}
+.bars{display:grid;gap:8px;margin:8px 0}
+.bar{display:grid;grid-template-columns:64px 1fr 70px;align-items:center;gap:10px;font-size:14px}
+.bar .track{background:#efe7d8;border-radius:999px;height:12px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px}
+.bar .n{text-align:right;color:var(--sub);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th,td:first-child,td:nth-child(2){white-space:nowrap}
+th{color:var(--sub);font-weight:500;font-size:13px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14.5px}
+.kv dt{color:var(--sub)}.kv dd{margin:0}
+.big{font-family:'Gowun Batang',serif;font-size:24px}
+.sin4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.sin4 div{border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 4px}
+.sin4 small{display:block;color:var(--sub);font-size:12px}
+.sin4 b{display:block;font-family:'Gowun Batang',serif;font-size:24px}
+.sin4 span{font-size:11.5px;color:var(--sub)}
+.sin4 .y{border-color:var(--gold);background:#fbf5e8}
+.lv{display:inline-flex;gap:2px;vertical-align:middle;margin-right:6px}
+.lv i{width:9px;height:12px;border-radius:2px;background:#e6dccb;display:block}
+.lv i.on{background:var(--gold)}
+.notice{font-size:13px;color:var(--sub);background:#f1ebdf;border-radius:10px;padding:12px 14px;margin-top:12px}
+.monk{background:#2a2420;color:#f6f1e7;border-radius:14px;padding:22px;margin-bottom:16px}
+.monk h2{font-family:'Gowun Batang',serif;color:#e9d6ac;font-size:20px;margin:0 0 8px}
+.monk p{margin:8px 0}
+.monk a{display:inline-block;margin-top:8px;background:#e9d6ac;color:#2a2420;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 18px}
+.hidden{display:none}
+footer{text-align:center;color:var(--sub);font-size:12.5px;padding:20px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.pillar .ch{font-size:22px}.kv{grid-template-columns:86px 1fr}.sin4 b{font-size:20px}th,td{padding:7px 3px;font-size:13.5px}}
+@media print{.noprint{display:none!important}body{background:#fff}.card,.monk{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <span class="seal">心明學 四柱</span>
+  <h1>심명 사주 읽기</h1>
+  <p>『심명학 사주』의 순서대로 내 원국을 읽어 보는 프로그램</p>
+</header>
+<main>
+  <div class="card noprint">
+    <h2>생년월일시를 넣어 주세요</h2>
+    <p class="lead">네 기둥 → 오행 → 일간 → 십성 → 4신 → 12운성, 책과 같은 순서로 결과가 나옵니다.</p>
+    <label for="nm">이름 (선택)</label>
+    <input id="nm" placeholder="예: 홍길동">
+    <div class="row">
+      <div><label for="bd">생년월일 (양력)</label><input type="date" id="bd" min="1900-01-01" max="2050-12-31"></div>
+      <div><label for="bt">태어난 시각</label><input type="time" id="bt"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="nt"> 태어난 시각을 모릅니다 (시주를 빼고 계산)</label>
+    <label for="gd">성별</label>
+    <select id="gd"><option value="M">남</option><option value="F">여</option></select>
+    <div class="hint">밤 11시 30분부터는 다음 날의 자시로 계산합니다(정자시). 1948~1988년 서머타임과 1954~1961년 표준시 차이는 자동으로 보정합니다. 입력한 정보는 이 화면 안에서만 계산되며 어디에도 저장·전송되지 않습니다.</div>
+    <div class="btns"><button class="btn" id="go">사주 읽기</button><button class="btn ghost" id="ex">책 예시 넣기</button></div>
+  </div>
+  <div id="out"></div>
+</main>
+<footer>『심명학 사주』 연계 프로그램 · 사주코어 엔진 <span id="ver"></span><br>사주 풀이는 나를 돌아보는 참고이며, 건강·법률·재정 결정은 전문가와 상의하십시오.</footer>
+
+<script src="saju-core.js"></script>
+<script>
+(function(){
+const S = window.SajuCore;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('ver').textContent = S.ENGINE_VERSION;
+
+const ELS = ['목','화','토','금','수'];
+const EL_HAN = {목:'木',화:'火',토:'土',금:'金',수:'水'};
+// 지지 본기(本氣) 천간 — 책 제2장: 지지는 본기 천간으로 환산해 십성을 판정
+const BONGI = [9,5,0,1,4,2,3,5,6,7,4,8]; // 자계 축기 인갑 묘을 진무 사병 오정 미기 신경 유신 술무 해임
+
+const ILGAN = {
+  '갑':['큰 나무','곧게 위로 뻗는 기운입니다. 뜻을 세우면 꺾이지 않고 밀고 나가며, 앞장서서 판을 여는 데 강합니다. 굽히는 일에 서툴러 부러질 수 있으니 유연함을 함께 길러야 합니다.'],
+  '을':['풀과 덩굴','부드럽게 휘어 살아남는 기운입니다. 환경에 맞춰 길을 찾는 적응력과 섬세한 감각이 장점입니다. 기댈 곳을 찾느라 스스로의 줄기를 잊지 않도록 해야 합니다.'],
+  '병':['태양','밝게 드러내고 두루 비추는 기운입니다. 표현이 시원하고 사람을 끌어모으며 분위기를 띄웁니다. 열기가 지나치면 쉽게 지치니 강약 조절이 관건입니다.'],
+  '정':['촛불과 등불','가까운 곳을 오래 밝히는 기운입니다. 집중력과 따뜻한 배려, 꼼꼼한 마무리가 장점입니다. 안으로 태우는 성향이라 속마음을 나누는 통로가 필요합니다.'],
+  '무':['큰 산','넓고 묵직하게 버티는 기운입니다. 믿음직하고 포용력이 커서 사람과 일을 품어 줍니다. 움직임이 느려 기회를 놓칠 수 있으니 결단의 때를 정해 두면 좋습니다.'],
+  '기':['논밭의 흙','길러 내고 쓸모 있게 만드는 기운입니다. 실속 있고 세심하며 남을 돌보는 데 능합니다. 걱정이 많아질 수 있으니 생각을 정리하는 습관이 도움이 됩니다.'],
+  '경':['바위와 무쇠','단단하고 결단력 있는 기운입니다. 의리와 추진력이 강해 맡은 일을 끝까지 해냅니다. 날이 서 있어 부딪힘이 생기기 쉬우니 말을 다듬는 것이 공부입니다.'],
+  '신':['보석과 칼날','예리하게 다듬어진 기운입니다. 감각이 정밀하고 완성도를 중시하며 자존심이 강합니다. 작은 흠에 상처받기 쉬우니 스스로를 너그럽게 대해야 빛이 납니다.'],
+  '임':['큰 강과 바다','넓게 흐르며 모두 받아들이는 기운입니다. 지혜와 통찰, 큰 그림을 보는 눈이 장점입니다. 흐름이 넘치면 방향을 잃으니 둑이 되어 줄 원칙과 목표가 필요합니다.'],
+  '계':['비와 이슬','스며들어 적시는 기운입니다. 직관이 뛰어나고 생각이 깊으며 조용히 사람을 살립니다. 쉽게 흩어질 수 있으니 꾸준한 루틴으로 기운을 모아야 합니다.'],
+};
+const GROUP_OF_ELEM = (dayEl, el) => {
+  if(el===dayEl) return '비겁';
+  if(S.GENERATES[dayEl]===el) return '식상';
+  if(S.CONTROLS[dayEl]===el) return '재성';
+  if(S.CONTROLS[el]===dayEl) return '관성';
+  return '인성';
+};
+// 심명 12운성 이론 — 양간 완만형 / 음간 급변형 (책 제4장 표)
+// [세기 1~5, 설명]
+const SM12 = {
+  yang:{ 장생:[2,'서서히 상승'],목욕:[3,'서서히 상승'],관대:[4,'서서히 상승'],건록:[5,'정점'],제왕:[5,'정점'],
+         쇠:[4,'관성으로 힘 유지'],병:[4,'관성으로 힘 유지'],사:[4,'관성으로 힘 유지'],묘:[2,'본격 약화 시작'],
+         절:[1,'최저점'],태:[1,'재준비'],양:[2,'재준비'] },
+  yin:{  장생:[3,'빠르게 상승'],목욕:[4,'빠르게 상승'],관대:[4,'빠르게 상승'],건록:[5,'정점'],제왕:[5,'정점'],
+         쇠:[3,'쇠부터 바로 약화'],병:[2,'약화'],사:[2,'약화'],묘:[1,'이미 약화'],
+         절:[1,'최저점'],태:[1,'재준비'],양:[2,'재준비'] }
+};
+const lv = n => `<span class="lv">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+const elTag = el => `<span class="el e-${el}">${el}${EL_HAN[el]}</span>`;
+const jo = (w,a,b) => { const c=w.charCodeAt(w.length-1)-0xAC00; return w+((c>=0&&c<11172&&c%28)?a:b); };
+const num = x => (Math.round(x*10)/10).toString();
+
+function read(){
+  const bd = $('bd').value; if(!bd){ alert('생년월일을 넣어 주세요.'); return; }
+  const [y,m,d] = bd.split('-').map(Number);
+  const noTime = $('nt').checked || !$('bt').value;
+  let hh=12, mm=0;
+  if(!noTime){ [hh,mm] = $('bt').value.split(':').map(Number); }
+  const gender = $('gd').value;
+  const name = $('nm').value.trim();
+  const hasTime = !noTime;
+  const saju = S.computeSaju(y,m,d,hh,mm,hasTime,gender);
+  const ys = S.computeYongsin(saju, hasTime);
+  const ps = S.analyzePillarStrength(saju, hasTime);
+
+  const ds = saju.day.stem, dayEl = S.STEM_ELEM[ds], dayYang = ds%2===0;
+  const P = [
+    {key:'hour', nm:'시주', p:saju.hour},
+    {key:'day', nm:'일주', p:saju.day},
+    {key:'month', nm:'월주', p:saju.month},
+    {key:'year', nm:'년주', p:saju.year},
+  ];
+  let h = '';
+  const who = name ? `${esc(name)} 님의` : '나의';
+
+  // ---------- ① 네 기둥 ----------
+  const pill = (x) => {
+    if(!x.p) return `<div class="pillar none"><small>${x.nm}</small><span class="ch">?</span><span class="ko">시각 모름</span><span class="ch">?</span></div>`;
+    const se = S.STEM_ELEM[x.p.stem], be = S.BRANCH_ELEM[x.p.branch];
+    return `<div class="pillar${x.key==='day'?' day':''}"><small>${x.nm}${x.key==='day'?' · 나':''}</small>
+      <span class="ch c-${se}">${S.STEMS_HAN[x.p.stem]}</span><span class="ko">${S.STEMS[x.p.stem]} ${elTag(se)}</span>
+      <span class="ch c-${be}">${S.BRANCHES_HAN[x.p.branch]}</span><span class="ko">${S.BRANCHES[x.p.branch]} ${elTag(be)}</span></div>`;
+  };
+  const gz = p => p ? `${S.STEMS[p.stem]}${S.BRANCHES[p.branch]}` : '';
+  const line = `${gz(saju.year)}년 ${gz(saju.month)}월 ${gz(saju.day)}일${hasTime?` ${gz(saju.hour)}시`:''}`;
+  let notes = [];
+  if(hasTime && (hh*60+mm) >= 23*60+30) notes.push('밤 11시 30분 이후 출생이라 정자시 원칙에 따라 다음 날 일주로 계산했습니다.');
+  if(saju.timeCorrection && saju.timeCorrection.note) notes.push(esc(saju.timeCorrection.note));
+  if(saju.sajuYear !== y) notes.push(`입춘 전 출생이라 년주는 ${saju.sajuYear}년 기준입니다.`);
+  if(!hasTime) notes.push('태어난 시각이 없어 시주를 빼고 여섯 글자로 읽었습니다.');
+  h += `<div class="card"><h2><span class="step">1</span>네 기둥</h2>
+    <p class="lead">년·월은 태양 황경으로 구한 절기(입춘·12절) 기준, 하루는 정자시 기준으로 세웠습니다.</p>
+    <div class="pillars">${P.map(pill).join('')}</div>
+    <p style="margin:6px 0 0"><b>${who} 명식 — ${line}</b></p>
+    ${notes.length?`<div class="notice">${notes.join('<br>')}</div>`:''}</div>`;
+
+  // ---------- ② 오행 ----------
+  const raw = {목:0,화:0,토:0,금:0,수:0};
+  P.forEach(x=>{ if(!x.p) return; raw[S.STEM_ELEM[x.p.stem]]++; raw[S.BRANCH_ELEM[x.p.branch]]++; });
+  const nChars = hasTime ? 8 : 6;
+  const maxW = Math.max(...Object.values(ys.counts), 1);
+  const bars = ELS.map(el=>`<div class="bar"><span>${elTag(el)} <small style="color:var(--sub)">${GROUP_OF_ELEM(dayEl,el)}</small></span>
+     <div class="track"><div class="fill" style="width:${ys.counts[el]/maxW*100}%;background:var(--${{목:'mok',화:'hwa',토:'to',금:'geum',수:'su'}[el]})"></div></div>
+     <span class="n">${raw[el]}자 · ${num(ys.counts[el])}</span></div>`).join('');
+  const missing = ELS.filter(el=>raw[el]===0);
+  h += `<div class="card"><h2><span class="step">2</span>오행 분포</h2>
+    <p class="lead">${nChars}글자를 목·화·토·금·수로 나눈 개수와, 월지(계절)를 2배로 보고 삼합·육합을 반영한 세력 점수입니다.</p>
+    <div class="bars">${bars}</div>
+    <p style="margin:10px 0 0">글자 수로는 ${ELS.map(el=>`${el} ${raw[el]}`).join(', ')}이고, 세력으로는 <b class="c-${ys.strongest}">${jo(ys.strongest,'이','가')}</b> 가장 강하고 <b class="c-${ys.weakest}">${jo(ys.weakest,'이','가')}</b> 가장 약합니다.${missing.length?` 원국에 <b>${jo(missing.join('·'),'이','가')}</b> 한 글자도 없습니다.`:' 다섯 오행이 모두 원국에 있습니다.'}</p>
+    ${ys.samhapNotes.length?`<div class="notice">${ys.samhapNotes.map(esc).join('<br>')}</div>`:''}</div>`;
+
+  // ---------- ③ 일간 ----------
+  const [img, desc] = ILGAN[S.STEMS[ds]];
+  h += `<div class="card"><h2><span class="step">3</span>일간 — 나</h2>
+    <p class="lead">심명학은 원국을 언제나 일간(태어난 날의 천간) 기준으로 읽습니다. 나머지 글자는 모두 나와 맺는 관계입니다.</p>
+    <p><span class="big c-${dayEl}">${S.STEMS_HAN[ds]} ${S.STEMS[ds]}${dayEl}</span> &nbsp;${dayYang?'양간':'음간'} · ${img}</p>
+    <p>${desc}</p>
+    <dl class="kv">
+      <dt>태어난 계절</dt><dd>${ys.season} (월지 ${S.BRANCHES[saju.month.branch]}${S.BRANCHES_HAN[saju.month.branch]})</dd>
+      <dt>강약</dt><dd><b>${ys.isStrong?'신강':'신약'}</b> — 나를 돕는 힘(비겁+인성) ${num(ys.group1)} : 내 힘을 쓰게 하는 힘(식상+재성+관성) ${num(ys.group2)}</dd>
+    </dl></div>`;
+
+  // ---------- ④ 십성 ----------
+  const rows = [];
+  const add = (pos, idx, isStem) => {
+    let god, base='';
+    if(isStem){ god = S.tenGod10(ds, S.STEM_ELEM[idx], idx%2===0); }
+    else { const b = BONGI[idx]; god = S.tenGod10(ds, S.STEM_ELEM[b], b%2===0); base = ` <small style="color:var(--sub)">(본기 ${S.STEMS[b]})</small>`; }
+    rows.push({pos, ch:(isStem?S.STEMS[idx]+'('+S.STEMS_HAN[idx]+')':S.BRANCHES[idx]+'('+S.BRANCHES_HAN[idx]+')')+base, god, grp:S.GROUP5[god]});
+  };
+  add('년간', saju.year.stem, true); add('년지', saju.year.branch, false);
+  add('월간', saju.month.stem, true); add('월지', saju.month.branch, false);
+  rows.push({pos:'일간', ch:`${S.STEMS[ds]}(${S.STEMS_HAN[ds]})`, god:'나', grp:'—'});
+  add('일지', saju.day.branch, false);
+  if(hasTime){ add('시간', saju.hour.stem, true); add('시지', saju.hour.branch, false); }
+  const gcount = {비겁:0,식상:0,재성:0,관성:0,인성:0};
+  rows.forEach(r=>{ if(gcount[r.grp]!==undefined) gcount[r.grp]++; });
+  h += `<div class="card"><h2><span class="step">4</span>십성</h2>
+    <p class="lead">일간과 각 글자의 생극·음양 관계를 열 가지 이름으로 부릅니다. 지지는 본기 천간으로 환산해 판정합니다.</p>
+    <table><tr><th>자리</th><th>글자</th><th>십성</th><th>뜻</th></tr>
+    ${rows.map(r=>`<tr><td>${r.pos}</td><td>${r.ch}</td><td><b>${r.god}</b>${r.grp!=='—'?`<br><small style="color:var(--sub)">${r.grp}</small>`:''}</td><td>${r.god==='나'?'기준이 되는 나':esc(S.TEN_GOD_DESC[r.god])}</td></tr>`).join('')}</table>
+    <p style="margin:10px 0 0">다섯 그룹으로 묶으면 ${Object.keys(gcount).map(g=>`${g} ${gcount[g]}`).join(' · ')}이고, 뿌리의 세기(통근)까지 따진 우세 십성은 <b>${ps.dominant}</b>입니다.</p>
+    <div class="notice">${ps.dominant} 우세 — 진로 성향: ${esc(S.CAREER_HINT[ps.dominant])}</div></div>`;
+
+  // ---------- ⑤ 4신 ----------
+  const sinBox = (cls, t, el, s) => `<div class="${cls}"><small>${t}</small><b class="c-${el}">${el}${EL_HAN[el]}</b><span>${s}</span></div>`;
+  h += `<div class="card"><h2><span class="step">5</span>4신 — 용신·희신·병신·약신</h2>
+    <p class="lead">균형을 잡는 용신을 정하면 나머지 셋은 오행의 생극으로 정해집니다.</p>
+    <div class="sin4">
+      ${sinBox('y','용신',ys.yongsin,'균형을 잡는 핵심')}
+      ${sinBox('','희신',ys.huisin,'용신을 생함')}
+      ${sinBox('','병신',ys.gisin,'용신을 극함')}
+      ${sinBox('','약신',ys.gusin,'병신을 극함')}
+    </div>
+    <p><b>판정 근거</b> — ${esc(ys.reason)}</p>
+    ${ys.byeongyak?`<p><b>병약</b> — ${esc(ys.byeongyak.note)}</p>`:''}
+    ${ys.johuNote?`<p><b>조후</b> — ${esc(ys.johuNote)}</p>`:''}
+    <dl class="kv">
+      <dt>키울 기운</dt><dd>${elTag(ys.yongsin)} ${elTag(ys.huisin)} 진로·학과·학교·지역을 고를 때 우선 후보</dd>
+      <dt>조절할 기운</dt><dd>${elTag(ys.gisin)} 이 기운이 들어오는 시기에는 무리하지 않기</dd>
+      <dt>처방</dt><dd>${elTag(ys.gusin)} 병신이 강해질 때 쓰는 기운</dd>
+    </dl></div>`;
+
+  // ---------- ⑥ 12운성 ----------
+  const curve = dayYang ? SM12.yang : SM12.yin;
+  const prow = ps.rows.reduce((o,r)=>{o[r.name]=r;return o;},{});
+  const order = [['년주',saju.year],['월주',saju.month],['일주',saju.day]].concat(hasTime?[['시주',saju.hour]]:[]);
+  h += `<div class="card"><h2><span class="step">6</span>12운성 — 심명 12운성 이론</h2>
+    <p class="lead">일간 ${jo(S.STEMS[ds]+dayEl,'이','가')} 각 지지에서 어느 단계에 있는지 봅니다. ${dayYang?'양간은 <b>완만형</b> — 정점 이후에도 관성으로 버티다가 묘부터 본격적으로 약해집니다.':'음간은 <b>급변형</b> — 빠르게 오르고, 정점 직후 쇠부터 바로 약해집니다.'}</p>
+    <table><tr><th>자리</th><th>지지</th><th>일간 기준 12운성</th><th>심명 세기</th><th>천간 자좌(통근)</th></tr>
+    ${order.map(([nm,p])=>{ const st = S.twelveStage(ds, p.branch); const [n,t] = curve[st]; const r = prow[nm];
+      return `<tr><td>${nm}</td><td>${S.BRANCHES[p.branch]}(${S.BRANCHES_HAN[p.branch]})</td><td><b>${st}</b></td><td>${lv(n)}<small>${t}</small></td><td>${S.STEMS[p.stem]}→${r.stage} <small style="color:var(--sub)">(${r.tier})</small></td></tr>`; }).join('')}
+    </table>
+    <div class="notice">심명 세기는 같은 단계라도 양간·음간에 따라 다르게 매깁니다. 예를 들어 '쇠'는 양간에게는 아직 쓸 힘이 남은 자리, 음간에게는 이미 내려가는 자리입니다. 천간 자좌는 각 천간이 자기 지지 위에서 몇 단계인지로 본 뿌리의 세기입니다.</div></div>`;
+
+  // ---------- 상담 ----------
+  h += `<div class="monk noprint"><h2>여기까지가 원국 읽기입니다</h2>
+    <p>책의 다음 장에서는 이 원국 위에 대운·세운·월운이 어떻게 흐르는지, 형·충·파·해가 언제 걸리는지를 읽습니다. 내 사주의 흐름과 진로까지 자세히 보고 싶으시면 와이튜브 심화 상담으로 이어 가십시오.</p>
+    <a href="https://open.kakao.com/o/s2ZATWpc" target="_blank" rel="noopener">와이튜브 심화 상담 (카카오톡)</a></div>
+    <div class="btns noprint"><button class="btn ghost" onclick="window.print()">인쇄·PDF로 저장</button><button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">다시 입력</button></div>`;
+
+  $('out').innerHTML = h;
+  $('out').scrollIntoView({behavior:'smooth'});
+}
+
+$('go').onclick = read;
+$('ex').onclick = () => { $('nm').value='책 예시'; $('bd').value='1974-04-10'; $('bt').value='23:40'; $('nt').checked=false; $('gd').value='M'; read(); };
+$('nt').onchange = () => { $('bt').disabled = $('nt').checked; };
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</body>
+</html>
