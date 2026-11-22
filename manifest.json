@@ -1,7 +1,7 @@
 {
  "name": "심명 사주 읽기",
  "short_name": "심명 사주",
- "description": "『심명학 사주』 순서대로 읽는 내 원국 — 네 기둥·오행·일간·십성·4신·12운성",
+ "description": "책 『심명(心明)』 순서대로 읽는 내 원국 — 네 기둥·오행·일간·십성·4신·12운성",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
