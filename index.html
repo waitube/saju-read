@@ -146,7 +146,7 @@ const SM12 = {
          절:[1,'최저점'],태:[1,'재준비'],양:[2,'재준비'] }
 };
 const lv = n => `<span class="lv">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
-const elTag = el => `<span class="el e-${el}">${el}${EL_HAN[el]}</span>`;
+const elTag = el => !el ? '' : `<span class="el e-${el}">${el}${EL_HAN[el]}</span>`;
 const jo = (w,a,b) => { const c=w.charCodeAt(w.length-1)-0xAC00; return w+((c>=0&&c<11172&&c%28)?a:b); };
 const num = x => (Math.round(x*10)/10).toString();
 
@@ -243,16 +243,17 @@ function read(){
     <div class="notice">${ps.dominant} 우세 — 진로 성향: ${esc(S.CAREER_HINT[ps.dominant])}</div></div>`;
 
   // ---------- ⑤ 4신 ----------
-  const sinBox = (cls, t, el, s) => `<div class="${cls}"><small>${t}</small><b class="c-${el}">${el}${EL_HAN[el]}</b><span>${s}</span></div>`;
+  const sinBox = (cls, t, el, s) => !el ? `<div class="${cls}"><small>${t}</small><b>없음</b><span>왕한 오행은 쓰지 않음</span></div>` : `<div class="${cls}"><small>${t}</small><b class="c-${el}">${el}${EL_HAN[el]}</b><span>${s}</span></div>`;
   h += `<div class="card"><h2><span class="step">5</span>4신 — 용신·희신·병신·약신</h2>
     <p class="lead">균형을 잡는 용신을 정하면 나머지 셋은 오행의 생극으로 정해집니다.</p>
     <div class="sin4">
       ${sinBox('y','용신',ys.yongsin,'균형을 잡는 핵심')}
-      ${sinBox('','희신',ys.huisin,'용신을 생함')}
+      ${sinBox('','희신',ys.huisin,ys.huisinNote?'왕신을 조절함':'용신을 생함')}
       ${sinBox('','병신',ys.gisin,'용신을 극함')}
       ${sinBox('','약신',ys.gusin,'병신을 극함')}
     </div>
     <p><b>판정 근거</b> — ${esc(ys.reason)}</p>
+    ${ys.huisinNote?`<p><b>희신 조정</b> — ${esc(ys.huisinNote)}</p>`:''}
     ${ys.byeongyak?`<p><b>병약</b> — ${esc(ys.byeongyak.note)}</p>`:''}
     ${ys.johuNote?`<p><b>조후</b> — ${esc(ys.johuNote)}</p>`:''}
     <dl class="kv">
